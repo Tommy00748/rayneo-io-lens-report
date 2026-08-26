@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="雷鸟 iO 1.67 / 1.74 近视定制镜片供应商证据链调查报告。">
+  <title>雷鸟 iO 1.67 / 1.74 近视镜片供应商证据链</title>
+  <style>
+    :root {
+      --bg: #07090c;
+      --bg-2: #0d1116;
+      --panel: rgba(18, 23, 29, .88);
+      --panel-solid: #12171d;
+      --paper: #f2efe8;
+      --ink: #f4f5f6;
+      --muted: #a2aab4;
+      --faint: #6f7883;
+      --line: rgba(255, 255, 255, .12);
+      --line-strong: rgba(255, 255, 255, .24);
+      --orange: #ff642e;
+      --orange-soft: #ff9a6c;
+      --cyan: #72dff3;
+      --green: #6fe3ad;
+      --yellow: #f2ca61;
+      --red: #ff6e73;
+      --shadow: 0 22px 70px rgba(0, 0, 0, .36);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 88% 4%, rgba(255,100,46,.12), transparent 28rem),
+        radial-gradient(circle at 0 26%, rgba(114,223,243,.07), transparent 32rem),
+        linear-gradient(180deg, #080a0d 0%, #07090c 44%, #090c10 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .15;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+
+    a { color: inherit; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 4px; }
+    a:hover { color: var(--orange-soft); }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    ::selection { color: #111; background: var(--orange-soft); }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      box-shadow: 0 0 16px rgba(255,100,46,.65);
+    }
+
+    .shell { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7,9,12,.78);
+      backdrop-filter: blur(18px) saturate(130%);
+    }
+    .head-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 760;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 28px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,100,46,.55);
+      border-radius: 50%;
+      color: var(--orange);
+      box-shadow: inset 0 0 18px rgba(255,100,46,.12);
+    }
+    .brand-mark::before { content: "◉"; font-size: 14px; }
+    nav { margin-left: auto; }
+    nav ul { display: flex; align-items: center; gap: 3px; list-style: none; margin: 0; padding: 0; }
+    nav a {
+      padding: 9px 11px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav a:hover { color: var(--ink); background: rgba(255,255,255,.06); }
+    .cutoff { color: var(--faint); font-size: 11px; white-space: nowrap; }
+
+    .hero {
+      position: relative;
+      min-height: 760px;
+      padding: 92px 0 52px;
+      overflow: clip;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      right: -280px;
+      top: -280px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 80px rgba(255,255,255,.018),
+        0 0 0 160px rgba(255,255,255,.014),
+        inset 0 0 80px rgba(255,100,46,.04);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(380px, .97fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .hero-grid > * { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: var(--orange-soft);
+      font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 38px; height: 1px; background: var(--orange); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 760px;
+      margin-bottom: 24px;
+      font-size: clamp(46px, 6.2vw, 88px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 830;
+    }
+    h1 .dim { color: #737b83; }
+    h1 .hot { color: var(--orange); }
+    .hero-deck {
+      max-width: 700px;
+      margin-bottom: 28px;
+      color: #c8ced4;
+      font-size: clamp(17px, 1.8vw, 21px);
+      line-height: 1.75;
+    }
+    .verdict-band {
+      max-width: 720px;
+      margin: 30px 0 26px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+      border: 1px solid rgba(255,100,46,.44);
+      border-radius: var(--radius-sm);
+      background: linear-gradient(105deg, rgba(255,100,46,.13), rgba(255,100,46,.025));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .verdict-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--orange);
+      background: rgba(255,100,46,.12);
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .verdict-band small { display: block; color: var(--orange-soft); font-weight: 700; letter-spacing: .08em; }
+    .verdict-band strong { display: block; margin-top: 2px; font-size: 21px; line-height: 1.35; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .btn {
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: var(--ink);
+      background: rgba(255,255,255,.04);
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 13px;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.08); color: white; }
+    .btn.primary { color: #111; border-color: var(--orange); background: var(--orange); font-weight: 750; }
+
+    .hero-visual { position: relative; min-height: 560px; }
+    .hero-photo {
+      position: absolute;
+      inset: 42px 0 34px 38px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      transform: rotate(1.2deg);
+      background: #181c20;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) contrast(1.08) brightness(.68); }
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, rgba(7,9,12,.05), rgba(7,9,12,.55) 72%, rgba(255,100,46,.18));
+    }
+    .lens-orbit {
+      position: absolute;
+      right: 6%;
+      top: 5%;
+      width: 270px;
+      height: 360px;
+      border: 1px solid rgba(255,255,255,.36);
+      border-radius: 46% 54% 48% 52% / 55% 45% 55% 45%;
+      transform: rotate(14deg);
+      background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(114,223,243,.02) 45%, rgba(255,100,46,.09));
+      backdrop-filter: blur(1px);
+      box-shadow: inset 22px 4px 80px rgba(255,255,255,.06), 0 20px 80px rgba(0,0,0,.34);
+    }
+    .lens-orbit::before, .lens-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 17px;
+      border: 1px solid rgba(114,223,243,.18);
+      border-radius: inherit;
+    }
+    .lens-orbit::after { inset: 38px; border-color: rgba(255,100,46,.22); }
+    .visual-card {
+      position: absolute;
+      z-index: 3;
+      max-width: 265px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      background: rgba(9,12,16,.84);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 48px rgba(0,0,0,.28);
+    }
+    .visual-card.a { left: 0; top: 0; }
+    .visual-card.b { right: -12px; bottom: 10px; }
+    .visual-card .kicker { color: var(--faint); font: 700 10px/1.2 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .visual-card strong { display: block; margin: 7px 0 4px; font-size: 18px; }
+    .visual-card span { color: var(--muted); font-size: 12px; }
+
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .fact { padding: 26px 20px; border-left: 1px solid var(--line); }
+    .fact:first-child { border-left: 0; }
+    .fact b { display: block; font-size: clamp(24px, 3.2vw, 42px); letter-spacing: -.04em; line-height: 1; }
+    .fact span { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+
+    section { padding: 112px 0; scroll-margin-top: 72px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .72fr) minmax(320px, .28fr);
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 46px;
+    }
+    .section-index { color: var(--orange); font: 750 11px/1 ui-monospace, monospace; letter-spacing: .12em; }
+    h2 {
+      margin: 10px 0 0;
+      font-size: clamp(34px, 4.6vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .section-intro { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .callout-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; }
+    .callout {
+      position: relative;
+      min-height: 300px;
+      padding: 34px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+    .callout.main { border-color: rgba(255,100,46,.42); background: linear-gradient(145deg, rgba(255,100,46,.12), rgba(18,23,29,.96) 42%); }
+    .callout h3 { margin-bottom: 16px; font-size: 30px; line-height: 1.2; letter-spacing: -.025em; }
+    .callout p { color: #c8ced4; }
+    .answer-line { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .answer-line small { display: block; color: var(--faint); font: 700 10px/1.2 ui-monospace, monospace; letter-spacing: .1em; }
+    .answer-line strong { display: block; margin-top: 8px; color: var(--orange-soft); font-size: 18px; }
+    .status-stack { display: grid; gap: 12px; }
+    .status-row { display: grid; grid-template-columns: 12px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .status-row:last-child { border-bottom: 0; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); box-shadow: 0 0 0 5px rgba(255,255,255,.035); }
+    .dot.green { background: var(--green); }
+    .dot.orange { background: var(--orange); }
+    .dot.red { background: var(--red); }
+    .status-row span { color: var(--muted); font-size: 13px; }
+    .status-row b { font-size: 12px; }
+
+    .role-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .role-card {
+      position: relative;
+      padding: 25px 22px 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+    }
+    .role-card:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--faint);
+      background: var(--bg);
+      transform: translateY(-50%);
+    }
+    .role-card.target { border-color: rgba(255,100,46,.6); box-shadow: inset 0 0 44px rgba(255,100,46,.06); }
+    .role-no { color: var(--faint); font: 700 11px/1 ui-monospace, monospace; }
+    .role-card h3 { margin: 22px 0 8px; font-size: 20px; }
+    .role-card p { margin-bottom: 20px; color: var(--muted); font-size: 13px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #cbd0d5;
+      background: rgba(255,255,255,.035);
+      font-size: 11px;
+    }
+    .tag.hot { color: var(--orange-soft); border-color: rgba(255,100,46,.32); background: rgba(255,100,46,.08); }
+    .equation {
+      margin-top: 28px;
+      padding: 18px 22px;
+      border-left: 3px solid var(--orange);
+      color: #d5d9dd;
+      background: rgba(255,255,255,.025);
+      font-size: 15px;
+    }
+
+    .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grade {
+      min-height: 245px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+    }
+    .grade-letter { font: 800 52px/.9 ui-monospace, monospace; letter-spacing: -.08em; color: var(--faint); }
+    .grade.a .grade-letter { color: var(--green); }
+    .grade.b .grade-letter { color: var(--cyan); }
+    .grade.c .grade-letter { color: var(--yellow); }
+    .grade.d .grade-letter { color: var(--red); }
+    .grade h3 { margin: 24px 0 9px; font-size: 17px; }
+    .grade p { margin: 0; color: var(--muted); font-size: 13px; }
+    .grade-result { display: block; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 720; }
+
+    .evidence-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 20px; align-items: start; }
+    .figure-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel-solid);
+      box-shadow: var(--shadow);
+    }
+    .figure-card img { width: 100%; background: #111; cursor: zoom-in; }
+    .figure-card.wide img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .figure-card.tall img { max-height: 820px; object-fit: cover; object-position: top; }
+    figcaption { padding: 17px 19px 19px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+    .caption-top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 7px; }
+    .source-type { color: var(--orange-soft); font: 700 10px/1.2 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .source-date { color: var(--faint); white-space: nowrap; }
+    .evidence-notes { display: grid; gap: 14px; }
+    .note {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+    }
+    .note small { color: var(--faint); font: 700 10px/1.2 ui-monospace, monospace; letter-spacing: .1em; }
+    .note h3 { margin: 9px 0 8px; font-size: 19px; }
+    .note p { margin: 0; color: var(--muted); font-size: 13px; }
+    .quote {
+      padding: 26px;
+      border: 1px solid rgba(255,100,46,.34);
+      border-radius: 18px;
+      background: linear-gradient(120deg, rgba(255,100,46,.11), rgba(255,255,255,.02));
+    }
+    .quote blockquote { margin: 0; font-size: 24px; line-height: 1.45; font-weight: 740; letter-spacing: -.015em; }
+    .quote cite { display: block; margin-top: 14px; color: var(--muted); font-size: 12px; font-style: normal; }
+
+    .sku-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .sku-card {
+      position: relative;
+      min-height: 320px;
+      padding: 32px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #161c22, #0d1115 74%);
+    }
+    .sku-card::before {
+      content: attr(data-index);
+      position: absolute;
+      right: -4px;
+      bottom: -28px;
+      color: rgba(255,255,255,.035);
+      font: 850 170px/.9 ui-monospace, monospace;
+      letter-spacing: -.1em;
+    }
+    .sku-card .ratio { color: var(--orange); font: 800 clamp(54px, 7vw, 86px)/1 ui-monospace, monospace; letter-spacing: -.08em; }
+    .sku-card h3 { margin: 12px 0 24px; font-size: 21px; }
+    .sku-meta { display: grid; gap: 10px; position: relative; z-index: 2; }
+    .sku-meta div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .sku-meta span { color: var(--muted); }
+    .sku-meta b { text-align: right; font-weight: 650; }
+    .flag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; position: relative; z-index: 2; }
+    .sku-facts { margin-top: 26px; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 15px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--faint); background: rgba(255,255,255,.025); font: 700 10px/1.3 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    td { color: #ced3d7; }
+    tr:last-child td { border-bottom: 0; }
+    code { padding: 2px 6px; color: var(--cyan); border-radius: 5px; background: rgba(114,223,243,.07); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .photo-triptych { display: grid; grid-template-columns: 1.12fr .88fr .88fr; gap: 12px; margin-top: 20px; }
+    .photo-triptych figure { margin: 0; }
+    .photo-triptych img { aspect-ratio: 1 / 1; object-fit: cover; }
+
+    .split-proof { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .proof-column { display: grid; gap: 18px; }
+    .proof-banner {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+    .proof-banner.service { border-color: rgba(114,223,243,.35); }
+    .proof-banner.exclude { border-color: rgba(255,100,46,.45); }
+    .proof-banner .symbol { font-size: 38px; line-height: 1; }
+    .proof-banner h3 { margin: 18px 0 9px; font-size: 26px; }
+    .proof-banner p { margin: 0; color: var(--muted); }
+    .logic-result {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .logic-node { min-height: 92px; padding: 18px; display: grid; align-content: center; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); text-align: center; }
+    .logic-node b { font-size: 14px; }
+    .logic-node small { display: block; color: var(--muted); }
+    .logic-arrow { color: var(--orange); font-size: 22px; }
+
+    .candidate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .candidate {
+      position: relative;
+      min-height: 360px;
+      padding: 27px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+    .candidate.featured { border-color: rgba(255,100,46,.42); background: linear-gradient(155deg, rgba(255,100,46,.1), var(--panel-solid) 45%); }
+    .candidate-index { position: absolute; right: 18px; top: 10px; color: rgba(255,255,255,.06); font: 800 78px/1 ui-monospace, monospace; }
+    .confidence { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 11px; }
+    .confidence i { width: 7px; height: 7px; display: block; border-radius: 50%; background: var(--faint); }
+    .confidence i.on { background: var(--orange); }
+    .candidate h3 { margin: 25px 0 4px; font-size: 30px; }
+    .candidate .sub { color: var(--orange-soft); font-size: 12px; }
+    .candidate ul { margin: 24px 0 0; padding-left: 18px; color: #c5cbd0; font-size: 13px; }
+    .candidate li + li { margin-top: 9px; }
+    .candidate .bottom { position: absolute; left: 27px; right: 27px; bottom: 24px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+    .procurement {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 20px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.025);
+    }
+    .procurement-copy h3 { font-size: 26px; margin-bottom: 10px; }
+    .procurement-copy p { color: var(--muted); font-size: 13px; }
+    .bars { display: grid; gap: 16px; align-content: center; }
+    .bar-row { display: grid; grid-template-columns: 70px 1fr 56px; gap: 12px; align-items: center; }
+    .bar-row span, .bar-row b { font-size: 12px; }
+    .bar-track { height: 10px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.06); }
+    .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--orange), var(--orange-soft)); }
+    .bar-fill.blue { background: linear-gradient(90deg, #4ebbd3, var(--cyan)); }
+    .bar-fill.gray { background: linear-gradient(90deg, #626a73, #949da6); }
+    .procurement-note { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--line); color: var(--yellow); font-size: 12px; }
+
+    .matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .matrix-col { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .matrix-head { padding: 22px 25px; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 740; }
+    .matrix-col.positive .matrix-head { color: var(--green); background: rgba(111,227,173,.06); }
+    .matrix-col.negative .matrix-head { color: var(--red); background: rgba(255,110,115,.06); }
+    .matrix-item { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+    .matrix-item:last-child { border-bottom: 0; }
+    .matrix-item b { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; font: 700 11px/1 ui-monospace, monospace; }
+    .matrix-item strong { display: block; font-size: 14px; }
+    .matrix-item p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+
+    .timeline { position: relative; display: grid; gap: 0; }
+    .timeline::before { content: ""; position: absolute; left: 118px; top: 18px; bottom: 18px; width: 1px; background: linear-gradient(var(--orange), rgba(255,255,255,.12)); }
+    .time-item { display: grid; grid-template-columns: 92px 28px 1fr; gap: 12px; align-items: start; min-height: 130px; }
+    .time-date { padding-top: 4px; color: var(--faint); font: 700 11px/1.35 ui-monospace, monospace; text-align: right; }
+    .time-dot { position: relative; z-index: 2; width: 13px; height: 13px; margin: 4px auto 0; border: 3px solid var(--bg); border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 1px rgba(255,100,46,.6); }
+    .time-item.future .time-dot { background: transparent; border-color: var(--bg); box-shadow: 0 0 0 1px var(--faint); }
+    .time-content { padding: 0 0 34px 20px; }
+    .time-content h3 { margin-bottom: 6px; font-size: 18px; }
+    .time-content p { margin: 0; color: var(--muted); font-size: 13px; }
+    .time-content .time-tag { display: inline-flex; margin-top: 10px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--faint); font-size: 10px; }
+
+    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .media-grid figure { margin: 0; }
+    .media-grid img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .warning {
+      margin-top: 18px;
+      padding: 24px 26px;
+      border: 1px solid rgba(242,202,97,.32);
+      border-radius: 16px;
+      color: #dbd2b8;
+      background: rgba(242,202,97,.055);
+    }
+    .warning strong { color: var(--yellow); }
+
+    .upgrade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: upgrade; }
+    .upgrade-card { min-height: 240px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.025); counter-increment: upgrade; }
+    .upgrade-card::before { content: "0" counter(upgrade); display: block; color: var(--orange); font: 800 12px/1 ui-monospace, monospace; }
+    .upgrade-card h3 { margin: 30px 0 10px; font-size: 18px; }
+    .upgrade-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.022);
+    }
+    details + details { margin-top: 10px; }
+    summary { padding: 18px 20px; cursor: pointer; font-weight: 680; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; color: var(--orange); font-size: 20px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    .detail-body { padding: 0 20px 20px; color: var(--muted); font-size: 13px; }
+    .detail-body ul { margin: 0; padding-left: 20px; }
+    .detail-body li + li { margin-top: 8px; }
+
+    .ledger-wrap { overflow: auto; max-height: 650px; border: 1px solid var(--line); border-radius: 16px; background: #0b0f13; }
+    .ledger-wrap table { min-width: 940px; }
+    .ledger-wrap th { position: sticky; top: 0; z-index: 2; background: #12171d; }
+    .claim { color: var(--orange-soft); font: 700 11px/1 ui-monospace, monospace; }
+
+    .source-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .source-link { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; background: rgba(255,255,255,.02); }
+    .source-link:hover { background: rgba(255,255,255,.05); }
+    .source-id { color: var(--orange); font: 750 11px/1.3 ui-monospace, monospace; }
+    .source-link strong { display: block; color: var(--ink); font-size: 13px; }
+    .source-link span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+
+    .method-banner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: start;
+      padding: 25px;
+      border: 1px solid rgba(255,110,115,.28);
+      border-radius: 18px;
+      background: linear-gradient(115deg, rgba(255,110,115,.07), rgba(255,255,255,.02));
+    }
+    .method-banner .icon { color: var(--red); font-size: 30px; line-height: 1; }
+    .method-banner h3 { margin-bottom: 6px; font-size: 17px; }
+    .method-banner p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    footer { padding: 55px 0 78px; border-top: 1px solid var(--line); color: var(--faint); }
+    .footer-grid { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; }
+    .footer-verdict { max-width: 820px; color: #d4d8dc; font-size: 16px; }
+    .footer-verdict b { color: var(--orange-soft); }
+    .footer-meta { text-align: right; font: 11px/1.7 ui-monospace, monospace; }
+
+    dialog {
+      width: min(94vw, 1280px);
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 18px;
+      color: white;
+      background: #090c10;
+      box-shadow: 0 40px 120px rgba(0,0,0,.72);
+    }
+    dialog::backdrop { background: rgba(0,0,0,.82); backdrop-filter: blur(8px); }
+    .lightbox-inner { position: relative; }
+    .lightbox-inner img { width: 100%; max-height: 84vh; object-fit: contain; background: #050608; }
+    .lightbox-close { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; color: white; background: rgba(0,0,0,.62); cursor: pointer; }
+    .toast { position: fixed; left: 50%; bottom: 28px; z-index: 90; padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; color: white; background: rgba(18,23,29,.92); backdrop-filter: blur(10px); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: .25s ease; font-size: 12px; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    @media (max-width: 1040px) {
+      nav { display: none; }
+      .cutoff { margin-left: auto; }
+      .hero-grid, .section-head, .callout-grid, .evidence-grid, .procurement { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-top: 70px; }
+      .hero-visual { min-height: 480px; max-width: 720px; }
+      .role-flow, .ladder { grid-template-columns: repeat(2, 1fr); }
+      .role-card:nth-child(2)::after { display: none; }
+      .candidate-grid { grid-template-columns: 1fr; }
+      .candidate { min-height: 315px; }
+      .procurement-note { grid-column: auto; }
+      .upgrade-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(calc(100% - 24px), var(--max)); }
+      .head-inner { min-height: 58px; }
+      .cutoff { display: none; }
+      .hero { min-height: auto; padding: 56px 0 30px; }
+      h1 {
+        font-size: clamp(40px, 11.6vw, 50px);
+        line-height: 1.02;
+        letter-spacing: -.055em;
+        overflow-wrap: anywhere;
+      }
+      h1 .hot, h1 .dim { display: block; }
+      .hero-deck { font-size: 16px; overflow-wrap: anywhere; word-break: break-all; }
+      .verdict-band { grid-template-columns: 1fr; }
+      .verdict-band strong { font-size: 18px; overflow-wrap: anywhere; word-break: break-all; }
+      .hero-visual { min-height: 390px; margin-top: 20px; }
+      .hero-photo { inset: 38px 0 24px 18px; border-radius: 22px; }
+      .lens-orbit { width: 190px; height: 265px; right: 1%; }
+      .visual-card { max-width: 220px; padding: 12px 14px; }
+      .visual-card.b { right: 0; }
+      .fact-strip { grid-template-columns: 1fr 1fr; }
+      .fact:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .fact:nth-child(4) { border-top: 1px solid var(--line); }
+      section { padding: 76px 0; }
+      .section-head { gap: 16px; margin-bottom: 30px; }
+      h2 { font-size: 38px; }
+      .callout { min-height: auto; padding: 24px; }
+      .role-flow, .ladder, .sku-grid, .split-proof, .matrix, .media-grid, .upgrade-grid, .source-list { grid-template-columns: 1fr; }
+      .role-card::after { display: none !important; }
+      .photo-triptych { grid-template-columns: 1fr; }
+      .photo-triptych img { aspect-ratio: 16 / 10; }
+      .logic-result { grid-template-columns: 1fr; }
+      .logic-arrow { transform: rotate(90deg); text-align: center; }
+      .procurement { padding: 22px; }
+      .bar-row { grid-template-columns: 58px 1fr 46px; }
+      .timeline::before { left: 80px; }
+      .time-item { grid-template-columns: 62px 18px 1fr; gap: 8px; }
+      .time-content { padding-left: 12px; }
+      .candidate { padding: 24px; }
+      .candidate .bottom { position: static; margin-top: 24px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-meta { text-align: left; }
+    }
+
+    @media print {
+      :root { --bg: white; --ink: #101215; --muted: #4d5359; --faint: #646b72; --line: rgba(0,0,0,.16); --panel: #fff; --panel-solid: #fff; }
+      body { color: #111; background: white; }
+      body::before, .site-head, .progress, .hero::before, .hero-actions, dialog, .toast { display: none !important; }
+      .hero { min-height: auto; padding-top: 32px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      section { padding: 46px 0; page-break-inside: avoid; }
+      .callout, .figure-card, .candidate, .grade, .role-card, .sku-card { box-shadow: none; background: white; }
+      a { color: #111; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="brand" href="#top"><span class="brand-mark"></span><span>RayNeo iO / Lens Dossier</span></a>
+      <nav aria-label="报告导航">
+        <ul>
+          <li><a href="#verdict">结论</a></li>
+          <li><a href="#chain">角色</a></li>
+          <li><a href="#official">一手证据</a></li>
+          <li><a href="#candidates">候选</a></li>
+          <li><a href="#ledger">证据账本</a></li>
+        </ul>
+      </nav>
+      <span class="cutoff">CUT-OFF / 2026.08.26</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Evidence dossier · 01</div>
+          <h1>谁在做雷鸟 iO 的 <span class="hot">1.67 / 1.74</span> <span class="dim">近视镜片？</span></h1>
+          <p class="hero-deck">答案不是一个顺手可猜的品牌名，而是一条必须拆开“制造、验配、装配、渠道”才能看清的供应链。</p>
+          <div class="verdict-band">
+            <div class="verdict-icon">?</div>
+            <div>
+              <small>当前唯一严谨结论</small>
+              <strong>制造商未公开；官方只确认“全球一线光学镜片企业”。</strong>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" href="#verdict">先看结论链</a>
+            <button class="btn" id="copyVerdict" type="button">复制对外表述</button>
+            <a class="btn" href="report-source.md">打开研究母稿</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="雷鸟 iO 处方镜片证据视觉">
+          <div class="hero-photo">
+            <img src="assets/source/launch/launch-prescription-fit-02.jpg" alt="雷鸟 iO 发布会近视适配画面拼图">
+          </div>
+          <div class="lens-orbit" aria-hidden="true"></div>
+          <div class="visual-card a">
+            <span class="kicker">Official wording</span>
+            <strong>“全球一线”</strong>
+            <span>确认合作层级，不披露厂名</span>
+          </div>
+          <div class="visual-card b">
+            <span class="kicker">Evidence gap</span>
+            <strong>缺 SKU 级绑定</strong>
+            <span>没有合同、质保卡、镜片袋或雾显</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="shell fact-strip" aria-label="核心事实">
+        <div class="fact"><b>1.67</b><span>京东正式定制 SKU</span></div>
+        <div class="fact"><b>1.74</b><span>京东正式定制 SKU</span></div>
+        <div class="fact"><b>0–1000°</b><span>发布会近视适配范围</span></div>
+        <div class="fact"><b>0</b><span>公开点名的镜片厂数量</span></div>
+      </div>
+    </section>
+
+    <section id="verdict">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">01 / VERDICT</span><h2>先把结论钉在证据上</h2></div>
+          <p class="section-intro">“未知”不是研究失败，而是当前一手材料所允许的最高精度。把候选写成实锤，反而会破坏证据链。</p>
+        </div>
+
+        <div class="callout-grid">
+          <article class="callout main">
+            <h3>镜片厂名：未公开</h3>
+            <p>雷鸟发布会直接确认有“全球一线的光学镜片企业”参与，京东也直接确认 1.67 / 1.74 两个定制折射率；但发布会、官网和正式 SKU 三条一手链路均没有出现蔡司、依视路、豪雅或国内厂名。</p>
+            <div class="answer-line">
+              <small>RECOMMENDED WORDING</small>
+              <strong>蔡司是历史关系链最完整候选；依视路是博士供应链权重最高候选。两者均未被 iO SKU 直接确认。</strong>
+            </div>
+          </article>
+          <aside class="callout">
+            <h3>当前判定状态</h3>
+            <div class="status-stack">
+              <div class="status-row"><i class="dot green"></i><span>1.67 / 1.74 SKU 存在</span><b>已确认</b></div>
+              <div class="status-row"><i class="dot green"></i><span>外部一线镜片企业参与</span><b>已确认</b></div>
+              <div class="status-row"><i class="dot green"></i><span>博士参与验配交付</span><b>强支持</b></div>
+              <div class="status-row"><i class="dot red"></i><span>博士自己制造镜片</span><b>被反证</b></div>
+              <div class="status-row"><i class="dot orange"></i><span>具体镜片品牌</span><b>未确认</b></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="chain">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">02 / ROLE SEPARATION</span><h2>四个角色，不是一家公司</h2></div>
+          <p class="section-intro">供应链调查最常见的错误，就是看到谁在配镜、谁在卖，就把谁当成镜片制造厂。</p>
+        </div>
+
+        <div class="role-flow">
+          <article class="role-card">
+            <span class="role-no">ROLE 01</span>
+            <h3>整机 / 品牌方</h3>
+            <p>定义产品、承接订单、统筹质量与交付。</p>
+            <span class="tag">雷鸟创新 / FFALCON</span>
+          </article>
+          <article class="role-card target">
+            <span class="role-no">ROLE 02 · TARGET</span>
+            <h3>镜片制造商</h3>
+            <p>制造高折射率镜片、完成光学设计与镀膜。</p>
+            <span class="tag hot">未点名的一线企业</span>
+          </article>
+          <article class="role-card">
+            <span class="role-no">ROLE 03</span>
+            <h3>验配 / 加工装配</h3>
+            <p>验光、处方校验、磨边、装架与复核。</p>
+            <span class="tag">博士眼镜证据最强</span>
+          </article>
+          <article class="role-card">
+            <span class="role-no">ROLE 04</span>
+            <h3>销售 / 售后渠道</h3>
+            <p>展示 SKU、收单、物流、门店交付和售后。</p>
+            <span class="tag">京东 / 博士 / 三联等</span>
+          </article>
+        </div>
+        <div class="equation"><b>关键等式：</b> 验配方 ≠ 镜片厂　｜　渠道方 ≠ 镜片厂　｜　“原厂配好” ≠ 整机厂生产镜片　｜　历史合作 ≠ 当期 SKU 供货</div>
+      </div>
+    </section>
+
+    <section id="standard">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">03 / EVIDENCE STANDARD</span><h2>什么才够资格叫“实锤”</h2></div>
+          <p class="section-intro">同一条材料，可以确认“有这个 SKU”，却未必能确认“谁制造”。证据级别必须针对具体主张判断。</p>
+        </div>
+
+        <div class="ladder">
+          <article class="grade a"><div class="grade-letter">A</div><h3>SKU 级直接绑定</h3><p>官方点名、订单工单、镜片袋、雾显、防伪质保、合同或可验证料号。</p><span class="grade-result">本案厂名：未找到</span></article>
+          <article class="grade b"><div class="grade-letter">B</div><h3>官方角色 / 合作</h3><p>能证明谁参与、参与哪一环，但不能跨越到具体镜片品牌。</p><span class="grade-result">本案：材料充足</span></article>
+          <article class="grade c"><div class="grade-letter">C</div><h3>候选加权</h3><p>历史型号、多品牌活动、泛合作或媒体样机，只能调整候选优先级。</p><span class="grade-result">蔡司 / 依视路在此层</span></article>
+          <article class="grade d"><div class="grade-letter">D</div><h3>不可定案</h3><p>搜索推荐、工商范围、折射率猜测、渠道口述和相关推荐。</p><span class="grade-result">已从主链排除</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="official">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">04 / FIRST-PARTY</span><h2>雷鸟自己说到了哪一步</h2></div>
+          <p class="section-intro">发布会给出了合作层级、度数范围与 1.67 方案；官网给出 1:1 贴合。两边都停在厂牌之前。</p>
+        </div>
+
+        <div class="evidence-grid">
+          <figure class="figure-card wide">
+            <img data-lightbox src="assets/source/launch/launch-prescription-fit-01.jpg" alt="雷鸟 iO 发布会处方镜片适配画面">
+            <figcaption>
+              <div class="caption-top"><span class="source-type">官方发布会 / 一手证据</span><span class="source-date">2026-08</span></div>
+              发布会近视适配段落画面集合。关键语音时码：11:53–12:16。<a href="https://www.youtube.com/watch?v=6Wfrbame4YM" target="_blank" rel="noreferrer">打开原视频</a>
+            </figcaption>
+          </figure>
+          <div class="evidence-notes">
+            <div class="quote"><blockquote>“和全球一线的光学镜片企业合作”</blockquote><cite>雷鸟 iO 发布会 · 11:53–11:57</cite></div>
+            <article class="note"><small>WHAT IT PROVES</small><h3>证明外部一线厂参与</h3><p>这是识别供应链角色的直接证据，但“全球一线”不是唯一标识，无法只凭此句在蔡司、依视路、豪雅之间做排他判断。</p></article>
+            <article class="note"><small>WHAT IT DOES NOT PROVE</small><h3>没有说出公司名</h3><p>发布会的 1.67 方案与合作企业描述相邻，却仍未把品牌绑定在一起。</p></article>
+          </div>
+        </div>
+
+        <div class="evidence-grid" style="margin-top:20px;grid-template-columns:.72fr 1.28fr">
+          <figure class="figure-card tall">
+            <img data-lightbox src="assets/source/rayneo-official/prescription-1to1-fit.jpg" alt="雷鸟 iO 官网近视镜片 1 比 1 轻薄贴合长图">
+            <figcaption><div class="caption-top"><span class="source-type">雷鸟官网 / 一手证据</span><span class="source-date">抓取于 2026-08-26</span></div>官网写“近视镜片 1:1 轻薄贴合”，未出现镜片厂牌。<a href="https://rayneo.cn/io.html" target="_blank" rel="noreferrer">打开官网</a></figcaption>
+          </figure>
+          <div class="proof-column">
+            <figure class="figure-card wide">
+              <img data-lightbox src="assets/source/launch/launch-prescription-fit-02.jpg" alt="雷鸟 iO 发布会展示 0 到 1000 度近视适配">
+              <figcaption><div class="caption-top"><span class="source-type">官方发布会 / 一手证据</span><span class="source-date">11:57–12:16</span></div>0–1000 度与阶梯式内嵌方案，证明处方镜片经过专门适配，不是普通外挂夹片。</figcaption>
+            </figure>
+            <div class="note"><small>CROSS CHECK</small><h3>官网关键词核验</h3><p>在官网本地快照中检索“蔡司、依视路、豪雅、1.67、1.74”，均未形成镜片品牌披露。官网能证明一体化贴合和光学表现，不能识别供应商。</p></div>
+            <div class="note"><small>TRANSCRIPT NOTE</small><h3>自动字幕误写不影响结论</h3><p>视频自动字幕把 iO 误识别为“雷鸟 Air”；本报告依据发布会画面、上下文与正式商品型号校正为 iO，并保留时码供复核。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sku">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">05 / SKU TRACE</span><h2>京东确认折射率，不确认厂牌</h2></div>
+          <p class="section-intro">服务器商品数据比页面标题更有价值：它能锁定 SKU、上架时间、定制属性和发货窗口，也清楚显示品牌字段仍是 FFALCON。</p>
+        </div>
+
+        <div class="sku-grid">
+          <article class="sku-card" data-index="67">
+            <div class="ratio">1.67</div><h3>近视定制镜片 · 极夜黑充电盒</h3>
+            <div class="sku-meta">
+              <div><span>SKU</span><b>100304607771</b></div>
+              <div><span>上架</span><b>2026-08-21 15:08:00</b></div>
+              <div><span>调查时预计发货</span><b>2026-09-09 前</b></div>
+              <div><span>页面镜片品牌</span><b>未出现</b></div>
+            </div>
+            <div class="flag-row"><span class="tag">customize = 3</span><span class="tag">factoryShip = 1</span><span class="tag">ARGF30</span></div>
+          </article>
+          <article class="sku-card" data-index="74">
+            <div class="ratio">1.74</div><h3>近视定制镜片 · 极夜黑充电盒</h3>
+            <div class="sku-meta">
+              <div><span>SKU</span><b>100402737296</b></div>
+              <div><span>上架</span><b>2026-08-21 15:08:01</b></div>
+              <div><span>调查时预计发货</span><b>2026-09-10 前</b></div>
+              <div><span>页面镜片品牌</span><b>未出现</b></div>
+            </div>
+            <div class="flag-row"><span class="tag">customize = 3</span><span class="tag">factoryShip = 1</span><span class="tag">ARGF30</span></div>
+          </article>
+        </div>
+
+        <div class="sku-facts">
+          <table>
+            <thead><tr><th>字段 / 事实</th><th>能证明什么</th><th>不能推出什么</th></tr></thead>
+            <tbody>
+              <tr><td><code>salePropSeq</code> 含 1.67 / 1.74</td><td>正式商品变体确实存在</td><td>具体镜片品牌</td></tr>
+              <tr><td><code>factoryShip = 1</code></td><td>商品被标记为工厂直发</td><td>直发工厂就是镜片毛坯厂</td></tr>
+              <tr><td>品牌 FFALCON</td><td>整机商品品牌</td><td>处方镜片材料品牌</td></tr>
+              <tr><td>“京东指定供应商售后”</td><td>售后履约安排</td><td>镜片制造主体</td></tr>
+              <tr><td>不支持 7 天无理由</td><td>定制商品属性</td><td>上游厂牌</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="photo-triptych">
+          <figure class="figure-card"><img data-lightbox src="assets/source/jd-main/1.jpg" alt="雷鸟 iO 京东官方商品主图"><figcaption><div class="caption-top"><span class="source-type">京东自营 / 商品资料</span><span class="source-date">2026-08-21</span></div>商品主图显示雷鸟 iO 整机品牌与首发信息，不展示镜片厂牌。</figcaption></figure>
+          <figure class="figure-card"><img data-lightbox src="assets/source/jd-main/2.jpg" alt="雷鸟 iO 京东官方商品图片二"><figcaption><div class="caption-top"><span class="source-type">京东自营 / 商品资料</span><span class="source-date">2026-08</span></div>正式商品资料图。</figcaption></figure>
+          <figure class="figure-card"><img data-lightbox src="assets/source/jd-main/3.jpg" alt="雷鸟 iO 京东官方商品图片三"><figcaption><div class="caption-top"><span class="source-type">京东自营 / 商品资料</span><span class="source-date">2026-08</span></div>正式商品资料图。</figcaption></figure>
+        </div>
+
+        <div class="warning"><strong>时间边界：</strong>调查截止 2026-08-26，早于上述 9 月发货窗口。正式订单大概率尚未普遍交付，镜片袋、雾显、质保卡等消费者物证还没有稳定出现。这解释了“为什么查不到”，但不能反向证明任何品牌。</div>
+      </div>
+    </section>
+
+    <section id="doctor">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">06 / DOCTOR GLASSES</span><h2>博士很重要，但不是镜片厂</h2></div>
+          <p class="section-intro">这里必须同时看两份正式披露：一份证明博士深度参与“最后一公里”，另一份明确否定其生产角色。</p>
+        </div>
+
+        <div class="split-proof">
+          <div class="proof-column">
+            <div class="proof-banner service"><div class="symbol">◎</div><h3>强正证：验配服务方</h3><p>博士公开称其致力于智能眼镜“最后一公里”的验配服务，并明确列出与雷鸟创新合作。</p></div>
+            <figure class="figure-card">
+              <img data-lightbox src="assets/source/filings/doctor-role-crop.png" alt="博士眼镜年报关于智能眼镜最后一公里验配服务及雷鸟合作的披露">
+              <figcaption><div class="caption-top"><span class="source-type">上市公司正式披露</span><span class="source-date">2025 年报 / 2026 发布</span></div>博士将自己定位为智能眼镜验配服务方，并列出雷鸟创新等合作品牌。</figcaption>
+            </figure>
+          </div>
+          <div class="proof-column">
+            <div class="proof-banner exclude"><div class="symbol">×</div><h3>决定性反证：不生产</h3><p>募集说明书对实际业务模式的原文是“公司不涉及生产环节”，经营重点在品牌运营和销售渠道。</p></div>
+            <figure class="figure-card">
+              <img data-lightbox src="assets/source/filings/doctor-no-production-crop.png" alt="博士眼镜募集说明书明确公司不涉及生产环节">
+              <figcaption><div class="caption-top"><span class="source-type">募集说明书 / 正式披露</span><span class="source-date">2026-03</span></div>实际业务披露的证明力高于工商经营范围。<a href="https://pdf.dfcfw.com/pdf/H2_AN202603151820565409_1.pdf" target="_blank" rel="noreferrer">打开 PDF</a></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="logic-result" aria-label="博士眼镜角色推理">
+          <div class="logic-node"><b>与雷鸟合作 / 合资</b><small>关系深</small></div><div class="logic-arrow">+</div>
+          <div class="logic-node"><b>最后一公里验配</b><small>角色明确</small></div><div class="logic-arrow">+</div>
+          <div class="logic-node"><b>不涉及生产</b><small>排除制造</small></div>
+        </div>
+        <div class="equation"><b>结论：</b> 博士眼镜 = 高置信度验光 / 定配加工 / 装配 / 交付服务方；博士眼镜 ≠ 已确认的 1.67 / 1.74 镜片制造商。</div>
+      </div>
+    </section>
+
+    <section id="candidates">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">07 / CANDIDATES</span><h2>候选有强弱，没人到实锤</h2></div>
+          <p class="section-intro">这里的置信度只表示“作为候选被公开证据支持的程度”，不是概率，也不是供货确认度。</p>
+        </div>
+
+        <div class="candidate-grid">
+          <article class="candidate featured">
+            <span class="candidate-index">01</span>
+            <div class="confidence" aria-label="中等置信度"><i class="on"></i><i class="on"></i><i></i></div>
+            <h3>蔡司</h3><span class="sub">历史直接关系链最完整</span>
+            <ul><li>2022 雷鸟官方：博士携手蔡司提供功能镜片。</li><li>合作上下文指向光波导 AR 近视方案与“后续产品”。</li><li>其他雷鸟型号曾直接标注蔡司定制镜片。</li></ul>
+            <div class="bottom">缺口：没有 iO、1.67 / 1.74、2026 当期 SKU 绑定。</div>
+          </article>
+          <article class="candidate">
+            <span class="candidate-index">02</span>
+            <div class="confidence" aria-label="中等偏低至中等置信度"><i class="on"></i><i class="on"></i><i></i></div>
+            <h3>依视路</h3><span class="sub">博士供应链权重最高</span>
+            <ul><li>2022—2025 各期均为博士第一大供应商。</li><li>2025 年 1—9 月占博士采购总额 25.89%。</li><li>2026 多品牌活动中承担含 iO 在内的验光配镜。</li></ul>
+            <div class="bottom">缺口：采购表是博士全盘业务；活动也不是 iO 专属供货。</div>
+          </article>
+          <article class="candidate">
+            <span class="candidate-index">03</span>
+            <div class="confidence" aria-label="低置信度"><i class="on"></i><i></i><i></i></div>
+            <h3>豪雅 / 国内 OEM</h3><span class="sub">存在供应能力，缺直接连接</span>
+            <ul><li>豪雅多年进入博士重要供应商集合。</li><li>博士明确称与国内头部镜片厂商合作。</li><li>高折射率镜片并非只有单一国际品牌能生产。</li></ul>
+            <div class="bottom">缺口：无雷鸟官方点名、无项目披露、无实物标识。</div>
+          </article>
+        </div>
+
+        <div class="procurement">
+          <div class="procurement-copy">
+            <span class="section-index">2025.01–09 / PROCUREMENT SHARE</span>
+            <h3>博士上游不是单选题</h3>
+            <p>即使先假设 iO 使用博士供应链，博士也同时大量采购依视路、蔡司和豪雅。因此“博士参与”本身无法唯一推出蔡司。</p>
+          </div>
+          <div class="bars" aria-label="博士眼镜 2025 年 1 到 9 月供应商采购占比">
+            <div class="bar-row"><span>依视路</span><div class="bar-track"><div class="bar-fill" style="width:86.3%"></div></div><b>25.89%</b></div>
+            <div class="bar-row"><span>蔡司</span><div class="bar-track"><div class="bar-fill blue" style="width:20.9%"></div></div><b>6.27%</b></div>
+            <div class="bar-row"><span>豪雅</span><div class="bar-track"><div class="bar-fill gray" style="width:17.2%"></div></div><b>5.15%</b></div>
+          </div>
+          <div class="procurement-note">注：条形按 30% 作为视觉满量程；这些是博士眼镜全部采购占比，不是雷鸟 iO 项目采购占比。</div>
+        </div>
+
+        <figure class="figure-card" style="margin-top:20px">
+          <img data-lightbox src="assets/source/filings/doctor-suppliers-crop.png" alt="博士眼镜募集说明书前五大供应商采购表">
+          <figcaption><div class="caption-top"><span class="source-type">募集说明书 / 上游集合</span><span class="source-date">2026-03</span></div>依视路、蔡司、豪雅同时存在于博士采购体系。它是候选权重证据，不是 iO 项目采购清单。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="matrix">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">08 / PRO & CONTRA</span><h2>正证与反证必须一起读</h2></div>
+          <p class="section-intro">只挑“像蔡司”的材料会过拟合；只看依视路采购额也会把公司级数据误投射到单一项目。</p>
+        </div>
+
+        <div class="matrix">
+          <div class="matrix-col positive">
+            <div class="matrix-head">增强候选性的证据</div>
+            <div class="matrix-item"><b>01</b><div><strong>蔡司出现在雷鸟官方历史合作链</strong><p>雷鸟—博士联合实验室、光波导近视方案、后续产品、蔡司功能镜片。</p></div></div>
+            <div class="matrix-item"><b>02</b><div><strong>依视路是博士连续第一大供应商</strong><p>现实采购权重显著高于蔡司，具备强供应能力。</p></div></div>
+            <div class="matrix-item"><b>03</b><div><strong>博士与雷鸟关系深入到合资</strong><p>2024 年成立合资公司，支持博士深度参与处方适配链。</p></div></div>
+            <div class="matrix-item"><b>04</b><div><strong>媒体样机已展示一体化近视版本</strong><p>说明定制方案真实存在并由雷鸟统筹交付。</p></div></div>
+          </div>
+          <div class="matrix-col negative">
+            <div class="matrix-head">阻止定案的证据缺口</div>
+            <div class="matrix-item"><b>01</b><div><strong>iO 一手页面全部不露品牌</strong><p>发布会、官网、京东正式 SKU 均没有蔡司 / 依视路 / 豪雅。</p></div></div>
+            <div class="matrix-item"><b>02</b><div><strong>博士正式披露不生产</strong><p>不能把服务合作方直接写成镜片制造商。</p></div></div>
+            <div class="matrix-item"><b>03</b><div><strong>历史合作不是当期合同</strong><p>2022 年“后续产品”不能无限延伸到 2026 年每一款产品。</p></div></div>
+            <div class="matrix-item"><b>04</b><div><strong>尚无交付实物</strong><p>调查日早于预计发货窗口，没有镜片袋、质保卡、雾显等唯一标识。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">09 / TIME BOUNDARY</span><h2>历史关系不能穿越时间</h2></div>
+          <p class="section-intro">把每条证据放回发生日期，能看出“蔡司链很强”与“iO 尚未确认蔡司”并不矛盾。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="time-item"><div class="time-date">2022<br>05 / 09</div><div class="time-dot"></div><div class="time-content"><h3>雷鸟 × 博士联合实验室，蔡司进入历史链</h3><p>研究光波导 AR 眼镜近视解决方案，计划用于后续产品；博士携手蔡司提供功能镜片。</p><span class="time-tag">历史品牌链</span></div></article>
+          <article class="time-item"><div class="time-date">2024<br>09.03</div><div class="time-dot"></div><div class="time-content"><h3>雷鸟博士合资公司成立</h3><p>博士持股 20%，证明双方合作深度，但仍不识别上游镜片制造商。</p><span class="time-tag">关系深化</span></div></article>
+          <article class="time-item"><div class="time-date">2026<br>03–05</div><div class="time-dot"></div><div class="time-content"><h3>博士角色与上游集合被正式披露</h3><p>“不涉及生产环节”“最后一公里验配”；依视路、蔡司、豪雅同时出现在采购体系。</p><span class="time-tag">角色定性</span></div></article>
+          <article class="time-item"><div class="time-date">2026<br>08.21</div><div class="time-dot"></div><div class="time-content"><h3>iO 正式 SKU 与发布会证据出现</h3><p>1.67 / 1.74 上架；官方确认一线镜片企业，但不公开公司名。</p><span class="time-tag">本案直接证据</span></div></article>
+          <article class="time-item"><div class="time-date">2026<br>08.26</div><div class="time-dot"></div><div class="time-content"><h3>本报告截止</h3><p>距离正式 SKU 上架仅 5 天，尚早于定制订单预计发货窗口。</p><span class="time-tag">调查切片</span></div></article>
+          <article class="time-item future"><div class="time-date">2026<br>09.09–10</div><div class="time-dot"></div><div class="time-content"><h3>预计发货窗口</h3><p>未来最可能出现包装袋、雾显、电子质保卡与门店工单等 SKU 级物证。</p><span class="time-tag">未来核验点</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">10 / MEDIA SAMPLE</span><h2>媒体样机证明形态，不证明厂商</h2></div>
+          <p class="section-intro">OFweek / AR 圈展示了 400 度近视样机与一体化装配，但未给出镜片包装、雾显或品牌信息。</p>
+        </div>
+
+        <div class="media-grid">
+          <figure class="figure-card"><img data-lightbox src="assets/source/third-party/ofweek-integrated-lens.jpg" alt="雷鸟 iO 一体化近视镜片媒体样机"><figcaption><div class="caption-top"><span class="source-type">媒体样机 / 辅助证据</span><span class="source-date">2026-08-21</span></div>一体化装入镜架，能证明方案形态。</figcaption></figure>
+          <figure class="figure-card"><img data-lightbox src="assets/source/third-party/ofweek-400d-weight.jpg" alt="雷鸟 iO 400 度近视媒体样机重量"><figcaption><div class="caption-top"><span class="source-type">媒体测量 / 辅助证据</span><span class="source-date">2026-08-21</span></div>400 度近视装配后约 39.9 g。</figcaption></figure>
+          <figure class="figure-card"><img data-lightbox src="assets/source/third-party/ofweek-clip-comparison.jpg" alt="雷鸟 iO 一体化近视镜片与夹片比较"><figcaption><div class="caption-top"><span class="source-type">媒体对照 / 辅助证据</span><span class="source-date">2026-08-21</span></div>展示与传统夹片的形态差异。<a href="https://mp.ofweek.com/vr/a056714696607" target="_blank" rel="noreferrer">打开原文</a></figcaption></figure>
+        </div>
+        <div class="warning"><strong>口径冲突：</strong>媒体文中使用 1.64 / 1.7，而京东正式 SKU 是 1.67 / 1.74。发布前样机或媒体口径不能替代正式量产规格；“原厂直接配好”也只表示整机厂统筹交付，不等于雷鸟生产镜片。</div>
+      </div>
+    </section>
+
+    <section id="upgrade">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">11 / NEXT EVIDENCE</span><h2>怎样把候选升级为确认</h2></div>
+          <p class="section-intro">下一轮调查应从泛新闻转向订单与实物。最理想的闭环是“实物标识 + 官方质保验证 + 订单工单”三者一致。</p>
+        </div>
+        <div class="upgrade-grid">
+          <article class="upgrade-card"><h3>镜片包装袋</h3><p>1.67 与 1.74 各获取一单，拍摄条码、产品线、折射率、镀膜和生产批次。</p></article>
+          <article class="upgrade-card"><h3>雾显 / 激光标记</h3><p>用哈气、点光源与偏振光检查左右镜片全部隐形标识，并与品牌数据库比对。</p></article>
+          <article class="upgrade-card"><h3>电子质保 / 防伪</h3><p>在镜片品牌官方系统验证，不以商家截图或口头承诺代替。</p></article>
+          <article class="upgrade-card"><h3>订单与发票明细</h3><p>查看定制协议、电子发票或订单附件是否出现镜片品牌、产品系列和加工中心。</p></article>
+          <article class="upgrade-card"><h3>博士门店工单</h3><p>要求明确区分镜片品牌、型号、毛坯供应商与实际磨边装配中心。</p></article>
+          <article class="upgrade-card"><h3>官方书面询证</h3><p>雷鸟、京东自营与博士门店分别询问；只采信可保存且绑定订单的书面答复。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ledger">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">12 / CLAIM LEDGER</span><h2>每个判断，都能回到原始材料</h2></div>
+          <p class="section-intro">下表是结论到来源的映射。绿色不是“厂名确认”，而是该具体事实本身已被确认。</p>
+        </div>
+
+        <div class="ledger-wrap" tabindex="0" aria-label="证据账本，可横向滚动">
+          <table>
+            <thead><tr><th>ID</th><th>主张</th><th>证据级别</th><th>来源 / 位置</th><th>边界</th></tr></thead>
+            <tbody>
+              <tr><td class="claim">C01</td><td>与全球一线光学镜片企业合作</td><td>B · 官方类别确认</td><td>S01 发布会 11:53–11:57</td><td>未点名</td></tr>
+              <tr><td class="claim">C02</td><td>支持 0–1000 度与专门贴合设计</td><td>B</td><td>S01 11:57–12:16</td><td>不识别制造商</td></tr>
+              <tr><td class="claim">C03</td><td>正式方案含 1.67</td><td>A · SKU 属性</td><td>S01 38:38–38:44</td><td>未绑定厂牌</td></tr>
+              <tr><td class="claim">C04</td><td>官网只写 1:1 轻薄贴合</td><td>B</td><td>S02 官网快照</td><td>无品牌名</td></tr>
+              <tr><td class="claim">C05</td><td>京东有 1.67 / 1.74 变体</td><td>A · SKU 属性</td><td>S03 / S04 salePropSeq</td><td>不识别厂牌</td></tr>
+              <tr><td class="claim">C06</td><td>1.67 SKU 及 9 月 9 日前发货</td><td>A</td><td>S03 商品 JSON</td><td>页面状态会变化</td></tr>
+              <tr><td class="claim">C07</td><td>1.74 SKU 及 9 月 10 日前发货</td><td>A</td><td>S04 商品 JSON</td><td>页面状态会变化</td></tr>
+              <tr><td class="claim">C08</td><td>factoryShip = 1</td><td>A · 字段存在</td><td>S03 / S04</td><td>不是镜片厂字段</td></tr>
+              <tr><td class="claim">C09</td><td>雷鸟与博士研究 AR 近视方案并用于后续产品</td><td>B · 历史关系</td><td>S05 雷鸟 2022 官方页</td><td>不绑定 iO</td></tr>
+              <tr><td class="claim">C10</td><td>博士将携手蔡司提供功能镜片</td><td>B · 历史关系</td><td>S05</td><td>不等于 iO 1.67 / 1.74</td></tr>
+              <tr><td class="claim">C11</td><td>博士是最后一公里验配方并与雷鸟合作</td><td>B · 当前角色</td><td>S07 / S08</td><td>不等于制造</td></tr>
+              <tr><td class="claim">C12</td><td>博士不涉及生产环节</td><td>A · 角色反证</td><td>S06 募集说明书</td><td>针对实际业务模式</td></tr>
+              <tr><td class="claim">C13</td><td>依视路、蔡司、豪雅均为博士重要上游</td><td>B · 上游集合</td><td>S06 前五大供应商表</td><td>非 iO 项目清单</td></tr>
+              <tr><td class="claim">C14</td><td>依视路采购权重明显高于蔡司</td><td>B</td><td>S06 2022–2025 数据</td><td>不能映射单一 SKU</td></tr>
+              <tr><td class="claim">C15</td><td>雷鸟与博士有合资公司，博士持股 20%</td><td>B · 关系深度</td><td>S06</td><td>不识别镜片厂</td></tr>
+              <tr><td class="claim">C16</td><td>多品牌活动中依视路提供含 iO 的验光配镜</td><td>C</td><td>S09 / S10</td><td>非专属供货</td></tr>
+              <tr><td class="claim">C17</td><td>媒体展示 400 度近视样机与原厂配好</td><td>C</td><td>S11</td><td>未露品牌，规格口径冲突</td></tr>
+              <tr><td class="claim">C18</td><td>其他雷鸟型号曾明确写蔡司定制镜片</td><td>C · 历史对照</td><td>S13</td><td>不能正向证明 iO</td></tr>
+              <tr><td class="claim">C19</td><td>当前无法确认厂名</td><td>综合结论</td><td>C01–C18 交叉验证</td><td>等待合同 / 实物级证据</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="shell">
+        <div class="section-head">
+          <div><span class="section-index">13 / SOURCES & METHOD</span><h2>来源、方法与限制</h2></div>
+          <p class="section-intro">一手材料优先；所有动态页面均保留本地快照。第三方材料只用于补充，不承担厂名定案。</p>
+        </div>
+
+        <div class="source-list">
+          <a class="source-link" href="https://www.youtube.com/watch?v=6Wfrbame4YM" target="_blank" rel="noreferrer"><span class="source-id">S01</span><span><strong>雷鸟 iO 发布会</strong><span>一线镜片企业、0–1000 度、1.67 方案</span></span></a>
+          <a class="source-link" href="https://rayneo.cn/io.html" target="_blank" rel="noreferrer"><span class="source-id">S02</span><span><strong>雷鸟 iO 官方产品页</strong><span>1:1 轻薄贴合，无镜片厂牌</span></span></a>
+          <a class="source-link" href="https://item.m.jd.com/product/100304607771.html" target="_blank" rel="noreferrer"><span class="source-id">S03</span><span><strong>京东 1.67 SKU</strong><span>100304607771</span></span></a>
+          <a class="source-link" href="https://item.m.jd.com/product/100402737296.html" target="_blank" rel="noreferrer"><span class="source-id">S04</span><span><strong>京东 1.74 SKU</strong><span>100402737296</span></span></a>
+          <a class="source-link" href="https://www.rayneo.cn/xinwen/351.html" target="_blank" rel="noreferrer"><span class="source-id">S05</span><span><strong>雷鸟 × 博士 2022 官方合作页</strong><span>联合实验室、近视方案、蔡司功能镜片</span></span></a>
+          <a class="source-link" href="https://pdf.dfcfw.com/pdf/H2_AN202603151820565409_1.pdf" target="_blank" rel="noreferrer"><span class="source-id">S06</span><span><strong>博士眼镜 2026 募集说明书</strong><span>不生产、供应商采购、雷鸟合资</span></span></a>
+          <a class="source-link" href="https://pdf.dfcfw.com/pdf/H2_AN202604291821756879_1.pdf" target="_blank" rel="noreferrer"><span class="source-id">S07</span><span><strong>博士 2026-04-29 投资者记录</strong><span>最后一公里验配、雷鸟合作</span></span></a>
+          <a class="source-link" href="https://pdf.dfcfw.com/pdf/H2_AN202605071822037693_1.pdf" target="_blank" rel="noreferrer"><span class="source-id">S08</span><span><strong>博士 2026-05-07 投资者记录</strong><span>智能眼镜合作品牌复核</span></span></a>
+          <a class="source-link" href="https://tech.ifeng.com/c/8vp6YDVYyND" target="_blank" rel="noreferrer"><span class="source-id">S09</span><span><strong>凤凰科技活动报道</strong><span>依视路多品牌验光服务线索</span></span></a>
+          <a class="source-link" href="https://m.weibo.cn/status/5332932282811268" target="_blank" rel="noreferrer"><span class="source-id">S10</span><span><strong>活动微博记录</strong><span>多品牌现场材料</span></span></a>
+          <a class="source-link" href="https://mp.ofweek.com/vr/a056714696607" target="_blank" rel="noreferrer"><span class="source-id">S11</span><span><strong>OFweek / AR 圈测评</strong><span>400 度近视样机、一体化形态</span></span></a>
+          <a class="source-link" href="https://www.36kr.com/p/3530244906349057" target="_blank" rel="noreferrer"><span class="source-id">S13</span><span><strong>36Kr 雷鸟 V3 历史对照</strong><span>明确使用蔡司时的品牌露出方式</span></span></a>
+        </div>
+
+        <div style="margin-top:24px">
+          <details open><summary>证据优先级</summary><div class="detail-body"><ol><li>官方发布会 / 官网 / 商品服务器字段 / 上市公司正式披露</li><li>官方历史合作稿</li><li>主流媒体与活动记录</li><li>搜索结果与相关推荐仅作线索，不作结论</li></ol></div></details>
+          <details><summary>已排除的假线索</summary><div class="detail-body"><ul><li>康耐特 1.74：来自相关推荐模块，不是 iO 商品正文。</li><li>蓝特光学：主要属于光波导显示光学方向，不是本报告调查的处方镜片。</li><li>工商经营范围含“制造”：不能覆盖上市公司对实际业务“不涉及生产”的正式披露。</li><li>factoryShip 与供应商售后：只描述履约，不识别镜片厂。</li></ul></div></details>
+          <details><summary>本地快照完整性</summary><div class="detail-body"><ul><li>1.67 京东快照 SHA-256：5896d4c21ec2f95b8ae1ff3e0a1815e0dd870bb97f8e57b64e99405ebf56b253</li><li>1.74 京东快照 SHA-256：73c47374c4cdbe2911b94fd1df2aa3f65dc2e8c5871122110e2612423b18df96</li><li>博士募集说明书文本 SHA-256：df92bd780343f82f35c9956a9c68e9492adcf2778805489f88891ca99866f0a5</li></ul><p>哈希只证明本地快照未被后续静默修改，不替代来源真实性判断。</p></div></details>
+        </div>
+
+        <div class="method-banner" style="margin-top:24px">
+          <div class="icon">!</div>
+          <div><h3>AI 生图功能调用披露</h3><p>已按要求调用内置生图功能，尝试生成无品牌的“深黑光学实验室 + 高折射率镜片 + 荧光橙证据线”主视觉；图像服务连续返回 502 Bad Gateway / image generations relay failed，未形成可用成品。本报告没有用 SVG、CSS 图形或第三方图片冒充 AI 生图，所有资料图均标明来源属性。</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-grid">
+      <div class="footer-verdict"><b>最终结论：</b>镜片制造商仍未公开。博士是高置信度验配与交付方；蔡司是历史关系链最完整候选，依视路是博士供应链权重最高候选，均缺 iO 1.67 / 1.74 当期 SKU 的直接绑定。</div>
+      <div class="footer-meta">RESEARCH CUT-OFF 2026-08-26<br>ASIA / SHANGHAI<br>LOCAL EVIDENCE ARCHIVE</div>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-label="查看大图">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+      <img id="lightboxImg" alt="放大的证据图片">
+    </div>
+  </dialog>
+  <div class="toast" id="toast">已复制结论</div>
+
+  <script>
+    (function () {
+      var progress = document.getElementById('progress');
+      function updateProgress() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = max > 0 ? window.scrollY / max : 0;
+        progress.style.width = Math.min(100, Math.max(0, ratio * 100)) + '%';
+      }
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+
+      var dialog = document.getElementById('lightbox');
+      var dialogImg = document.getElementById('lightboxImg');
+      document.querySelectorAll('img[data-lightbox]').forEach(function (img) {
+        img.addEventListener('click', function () {
+          dialogImg.src = img.src;
+          dialogImg.alt = img.alt;
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+        });
+      });
+      document.querySelector('.lightbox-close').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+
+      var copyButton = document.getElementById('copyVerdict');
+      var toast = document.getElementById('toast');
+      var verdict = '雷鸟 iO 官方确认 1.67 / 1.74 近视定制方案背后有全球一线光学镜片企业合作，但截至 2026 年 8 月 26 日未公开厂名。博士眼镜是高置信度验配与交付服务方，但其正式披露明确不涉及生产。蔡司与依视路均为候选，尚无 iO 当期 SKU、合同或已交付实物的直接绑定证据。';
+      function showCopied() {
+        toast.classList.add('show');
+        window.setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      }
+      function copyFallback() { window.prompt('复制下方结论：', verdict); }
+      copyButton.addEventListener('click', function () {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(verdict).then(showCopied).catch(copyFallback);
+        } else {
+          copyFallback();
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
